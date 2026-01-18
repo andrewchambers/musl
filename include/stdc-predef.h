@@ -15,4 +15,8 @@
 #define __STDC_UTF_32__ 1
 #endif
 
+#if !defined(__STDC_NO_COMPLEX__)
+#define __STDC_NO_COMPLEX__ 1
+#endif
+
 #endif
