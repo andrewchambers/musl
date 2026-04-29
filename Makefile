@@ -78,6 +78,21 @@ LDSO_PATHNAME = $(syslibdir)/ld-musl-$(ARCH)$(SUBARCH).so.1
 -include config.mak
 -include $(srcdir)/arch/$(ARCH)/arch.mak
 
+ifneq ($(DISABLE_COMPLEX),)
+BASE_SRCS := $(filter-out $(srcdir)/src/complex/%.c,$(BASE_SRCS))
+endif
+
+ifneq ($(DISABLE_ARCH_MATH_C),)
+ARCH_SRCS := $(filter-out $(srcdir)/src/math/$(ARCH)/%.c,$(ARCH_SRCS))
+endif
+
+ifneq ($(DISABLE_COMPLEX)$(DISABLE_ARCH_MATH_C),)
+BASE_OBJS := $(patsubst $(srcdir)/%,%.o,$(basename $(BASE_SRCS)))
+ARCH_OBJS := $(patsubst $(srcdir)/%,%.o,$(basename $(ARCH_SRCS)))
+REPLACED_OBJS := $(sort $(subst /$(ARCH)/,/,$(ARCH_OBJS)))
+ALL_OBJS := $(addprefix obj/, $(filter-out $(REPLACED_OBJS), $(sort $(BASE_OBJS) $(ARCH_OBJS))))
+endif
+
 ifeq ($(ARCH),)
 
 all:

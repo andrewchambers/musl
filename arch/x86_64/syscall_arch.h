@@ -1,6 +1,53 @@
 #define __SYSCALL_LL_E(x) (x)
 #define __SYSCALL_LL_O(x) (x)
 
+#ifdef __cproc__
+
+long __cproc_syscall0(long);
+long __cproc_syscall1(long, long);
+long __cproc_syscall2(long, long, long);
+long __cproc_syscall3(long, long, long, long);
+long __cproc_syscall4(long, long, long, long, long);
+long __cproc_syscall5(long, long, long, long, long, long);
+long __cproc_syscall6(long, long, long, long, long, long, long);
+
+static __inline long __syscall0(long n)
+{
+	return __cproc_syscall0(n);
+}
+
+static __inline long __syscall1(long n, long a1)
+{
+	return __cproc_syscall1(n, a1);
+}
+
+static __inline long __syscall2(long n, long a1, long a2)
+{
+	return __cproc_syscall2(n, a1, a2);
+}
+
+static __inline long __syscall3(long n, long a1, long a2, long a3)
+{
+	return __cproc_syscall3(n, a1, a2, a3);
+}
+
+static __inline long __syscall4(long n, long a1, long a2, long a3, long a4)
+{
+	return __cproc_syscall4(n, a1, a2, a3, a4);
+}
+
+static __inline long __syscall5(long n, long a1, long a2, long a3, long a4, long a5)
+{
+	return __cproc_syscall5(n, a1, a2, a3, a4, a5);
+}
+
+static __inline long __syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)
+{
+	return __cproc_syscall6(n, a1, a2, a3, a4, a5, a6);
+}
+
+#else
+
 static __inline long __syscall0(long n)
 {
 	unsigned long ret;
@@ -60,6 +107,8 @@ static __inline long __syscall6(long n, long a1, long a2, long a3, long a4, long
 						  "d"(a3), "r"(r10), "r"(r8), "r"(r9) : "rcx", "r11", "memory");
 	return ret;
 }
+
+#endif
 
 #define VDSO_USEFUL
 #define VDSO_CGT_SYM "__vdso_clock_gettime"

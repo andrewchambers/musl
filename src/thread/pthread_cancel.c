@@ -3,7 +3,13 @@
 #include "pthread_impl.h"
 #include "syscall.h"
 
-hidden long __cancel(), __syscall_cp_asm(), __syscall_cp_c();
+hidden long __cancel();
+hidden long __syscall_cp_asm(volatile void *, syscall_arg_t, syscall_arg_t,
+                             syscall_arg_t, syscall_arg_t, syscall_arg_t,
+                             syscall_arg_t, syscall_arg_t);
+hidden long __syscall_cp_c(syscall_arg_t, syscall_arg_t, syscall_arg_t,
+                           syscall_arg_t, syscall_arg_t, syscall_arg_t,
+                           syscall_arg_t);
 
 long __cancel()
 {
@@ -13,10 +19,6 @@ long __cancel()
 	self->canceldisable = PTHREAD_CANCEL_DISABLE;
 	return -ECANCELED;
 }
-
-long __syscall_cp_asm(volatile void *, syscall_arg_t,
-                      syscall_arg_t, syscall_arg_t, syscall_arg_t,
-                      syscall_arg_t, syscall_arg_t, syscall_arg_t);
 
 long __syscall_cp_c(syscall_arg_t nr,
                     syscall_arg_t u, syscall_arg_t v, syscall_arg_t w,

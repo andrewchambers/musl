@@ -46,14 +46,14 @@ typedef union epoll_data {
 	uint64_t u64;
 } epoll_data_t;
 
+#ifdef __x86_64__
+struct __attribute__ ((__packed__)) epoll_event {
+#else
 struct epoll_event {
+#endif
 	uint32_t events;
 	epoll_data_t data;
-}
-#ifdef __x86_64__
-__attribute__ ((__packed__))
-#endif
-;
+};
 
 struct epoll_params {
 	uint32_t busy_poll_usecs;

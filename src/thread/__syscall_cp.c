@@ -1,7 +1,9 @@
 #include "pthread_impl.h"
 #include "syscall.h"
 
-hidden long __syscall_cp_c();
+hidden long __syscall_cp_c(syscall_arg_t, syscall_arg_t, syscall_arg_t,
+                           syscall_arg_t, syscall_arg_t, syscall_arg_t,
+                           syscall_arg_t);
 
 static long sccp(syscall_arg_t nr,
                  syscall_arg_t u, syscall_arg_t v, syscall_arg_t w,
