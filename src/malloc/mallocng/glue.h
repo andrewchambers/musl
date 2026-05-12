@@ -11,7 +11,7 @@
 #include "syscall.h"
 #include "libc.h"
 #include "lock.h"
-#include "dynlink.h"
+#include "malloc_replaced.h"
 
 // use macros to appropriately namespace these.
 #define size_classes __malloc_size_classes

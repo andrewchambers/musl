@@ -2,7 +2,7 @@
 #define MALLOC_IMPL_H
 
 #include <sys/mman.h>
-#include "dynlink.h"
+#include "malloc_replaced.h"
 
 struct chunk {
 	size_t psize, csize;

@@ -38,7 +38,6 @@ weak_alias(dummy, __fork_handler);
 weak_alias(dummy, __malloc_atfork);
 weak_alias(dummy, __aio_atfork);
 weak_alias(dummy, __pthread_key_atfork);
-weak_alias(dummy, __ldso_atfork);
 
 static void dummy_0(void) { }
 weak_alias(dummy_0, __tl_lock);
@@ -51,7 +50,6 @@ pid_t fork(void)
 	__block_app_sigs(&set);
 	int need_locks = libc.need_locks > 0;
 	if (need_locks) {
-		__ldso_atfork(-1);
 		__pthread_key_atfork(-1);
 		__aio_atfork(-1);
 		__inhibit_ptc();
@@ -81,7 +79,6 @@ pid_t fork(void)
 		__release_ptc();
 		if (ret) __aio_atfork(0);
 		__pthread_key_atfork(!ret);
-		__ldso_atfork(!ret);
 	}
 	__restore_sigs(&set);
 	__fork_handler(!ret);

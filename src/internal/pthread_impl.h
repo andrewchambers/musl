@@ -38,7 +38,6 @@ struct pthread {
 	volatile int cancel;
 	volatile unsigned char canceldisable, cancelasync;
 	unsigned char tsd_used:1;
-	unsigned char dlerror_flag:1;
 	unsigned char *map_base;
 	size_t map_size;
 	void *stack;
@@ -56,7 +55,6 @@ struct pthread {
 	volatile int timer_id;
 	locale_t locale;
 	volatile int killlock[1];
-	char *dlerror_buf;
 	void *stdio_locks;
 
 	/* Part 3 -- the positions of these fields relative to
@@ -144,7 +142,6 @@ hidden void *__copy_tls(unsigned char *);
 hidden void __reset_tls();
 
 hidden void __membarrier_init(void);
-hidden void __dl_thread_cleanup(void);
 hidden void __testcancel();
 hidden void __do_cleanup_push(struct __ptcb *);
 hidden void __do_cleanup_pop(struct __ptcb *);

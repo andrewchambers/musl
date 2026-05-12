@@ -1,5 +1,5 @@
 #include <elf.h>
-#include <link.h>
+#include <bits/link.h>
 #include <limits.h>
 #include <stdint.h>
 #include <string.h>
